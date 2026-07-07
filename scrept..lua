@@ -10,10 +10,10 @@ local RunService = game:GetService("RunService")
 -- 🔒 نظام القائمة السوداء / المسموح بهم فقط
 -- ==============================================
 local AllowedUsers = {
-    -- ضع هنا أسماء اللاعبين المسموح لهم باستخدام السكربت
-    [""] = true,       -- اسمك هنا
-    ["PlayerName2"] = true, -- أضف أي أسماء أخرى تريدها
-    ["AdminUser"] = true
+    -- اسمك مضاف هنا ✅
+    ["peasairk8"] = true,
+    ["PlayerName2"] = true, -- يمكنك حذفه إذا أردت
+    ["AdminUser"] = true    -- يمكنك حذفه إذا أردت
 }
 
 -- التحقق من صلاحية المستخدم فور تشغيل السكربت
@@ -52,7 +52,7 @@ local player = LocalPlayer
 local playerName = player.Name
 local container = Workspace:WaitForChild(playerName, 15)
 
--- باقي الإعدادات والمتغيرات كما هي سابقاً
+-- باقي الكود الأصلي كما هو دون أي تغيير
 local SkyPresets = {
     Orange = {
         SkyboxBk = "rbxassetid://75806894209584",
@@ -104,25 +104,24 @@ local WeaponConnection = nil
 local DiscordLink = "https://discord.gg/2STNU8PZH"
 
 local DefaultWeaponSettings = {
-    ["Sniper"] = { AimDelay = 0.25, Recoil = 2, Instability = 1.5, Scope = true },
+    ["Sniper"] = { AimDelay = 0.25, Recoil = 2.0, Instability = 1.5, Scope = true },
     ["G36"] = { AimDelay = 0.15 },
-    ["GR7"] = { AimDelay = 0.2, Recoil = 2.5, Instability = 1.8, Scope = true }
+    ["GR7"] = { AimDelay = 0.20, Recoil = 2.5, Instability = 1.8, Scope = true }
 }
 
 local SniperModes = {
     OG = {
-        ["Sniper"] = { AimDelay = 0, Recoil = 0.5, Instability = 1, Scope = false },
-        ["G36"] = { AimDelay = 0 },
-        ["GR7"] = { AimDelay = 0, Recoil = 1.2, Instability = 2.1, Scope = true }
+        ["Sniper"] = { AimDelay = 0.00, Recoil = 0.5, Instability = 1.0, Scope = false },
+        ["G36"] = { AimDelay = 0.00 },
+        ["GR7"] = { AimDelay = 0.00, Recoil = 1.2, Instability = 2.1, Scope = true }
     },
     Speed = {
-        ["Sniper"] = { AimDelay = 0.1, Recoil = 4.5, Instability = 2.7, Scope = true },
-        ["G36"] = { AimDelay = 0.1 },
+        ["Sniper"] = { AimDelay = 0.10, Recoil = 4.5, Instability = 2.7, Scope = true },
+        ["G36"] = { AimDelay = 0.10 },
         ["GR7"] = { AimDelay = 0.35, Recoil = 5.2, Instability = 2.1, Scope = true }
     }
 }
 
--- دالة تطبيق السماء المخصصة
 local function applyCustomSky(presetName)
     if not SkyEnabled then return end
     
@@ -217,9 +216,6 @@ local function showNotification(text)
     NotificationFrame.Visible = false
 end
 
--- ==============================
--- واجهة القائمة
--- ==============================
 local ScreenGui = Instance.new("ScreenGui")
 local MainFrame = Instance.new("Frame")
 local Sidebar = Instance.new("Frame")
@@ -322,7 +318,6 @@ ContentArea.BackgroundTransparency = 1
 ContentArea.Position = UDim2.new(0, 140, 0, 10)
 ContentArea.Size = UDim2.new(1, -150, 1, -20)
 
--- صفحة البيئة
 EnvPage.Name = "EnvPage"
 EnvPage.Parent = ContentArea
 EnvPage.BackgroundTransparency = 1
@@ -419,7 +414,6 @@ HideShadowsBtn.Text = "🌑 إخفاء الظلال والعشب"
 HideShadowsBtn.TextColor3 = Color3.fromRGB(220, 240, 255)
 HideShadowsBtn.TextSize = 14
 
--- صفحة القتال
 CombatPage.Name = "CombatPage"
 CombatPage.Parent = ContentArea
 CombatPage.BackgroundTransparency = 1
@@ -463,7 +457,6 @@ ResetWeaponsBtn.Text = "🔄 إعادة إعدادات الأسلحة الافت
 ResetWeaponsBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 ResetWeaponsBtn.TextSize = 14
 
--- صفحة الديسكورد
 DiscordPage.Name = "DiscordPage"
 DiscordPage.Parent = ContentArea
 DiscordPage.BackgroundTransparency = 1
@@ -490,7 +483,6 @@ DiscordLinkDisplay.TextColor3 = Color3.fromRGB(180, 210, 255)
 DiscordLinkDisplay.TextSize = 13
 DiscordLinkDisplay.TextWrapped = true
 
--- أزرار التحكم السفلي
 HideButton.Parent = MainFrame
 HideButton.BackgroundColor3 = Color3.fromRGB(80, 60, 30)
 HideButton.Position = UDim2.new(0, 10, 1, -70)
@@ -535,9 +527,6 @@ NotificationText.TextColor3 = Color3.fromRGB(220, 240, 255)
 NotificationText.TextSize = 15
 NotificationText.TextWrapped = true
 
--- ==============================
--- تبديل الصفحات
--- ==============================
 local function switchPage(pageName)
     EnvPage.Visible = false
     CombatPage.Visible = false
@@ -567,9 +556,6 @@ local function switchPage(pageName)
     end
 end
 
--- ==============================
--- وظائف الأزرار
--- ==============================
 EnvButton.MouseButton1Click:Connect(function() switchPage("Environment") end)
 CombatButton.MouseButton1Click:Connect(function() switchPage("Combat") end)
 DiscordButton.MouseButton1Click:Connect(function() switchPage("Discord") end)
@@ -730,7 +716,6 @@ ResetWeaponsBtn.MouseButton1Click:Connect(function()
     task.wait(2) StatusLabel.Text = "✅ جاهز للعمل"
 end)
 
--- زر الإخفاء
 HideButton.MouseButton1Click:Connect(function()
     MainFrame.Visible = false
     showNotification("ℹ️ تم إخفاء القائمة | اضغط K للإظهار")
@@ -738,7 +723,6 @@ HideButton.MouseButton1Click:Connect(function()
     task.wait(2) StatusLabel.Text = "✅ جاهز للعمل"
 end)
 
--- زر الخروج
 ExitButton.MouseButton1Click:Connect(function()
     showNotification("❌ يتم إغلاق القائمة...")
     task.wait(0.8)
@@ -747,7 +731,6 @@ ExitButton.MouseButton1Click:Connect(function()
     ScreenGui:Destroy()
 end)
 
--- مفتاح الإظهار/الإخفاء K
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
     if input.KeyCode == Enum.KeyCode.K then
@@ -765,5 +748,4 @@ end)
 
 print("📋 تم تحميل القائمة بنجاح ✅")
 print("🔹 مفتاح الإظهار/الإخفاء: K")
-print("🔹 نظام القائمة السوداء مفعول ✅")
-print("🔹 فقط المستخدمين المسموح لهم يمكنهم تشغيل السكربت")
+print("🔹 اسمك مضاف للقائمة المسموح بها ✅")
